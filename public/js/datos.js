@@ -1,6 +1,6 @@
 // Servicios por edificio y planta, datos añadidos y fuentes. Es el archivo que hay que tocar cuando cambie un servicio.
 // ---------- Datos: servicios por zona, tal como figuran en el plano ----------
-// [castellano, euskera, marca, sinónimos]   p = previsto, c = puede haber cambiado, v = en el vestíbulo, n = sin sitio exacto, u = planta sin confirmar
+// [castellano, euskera, marca, sinónimos]   p = previsto, c = puede haber cambiado, v = en el vestíbulo, n = sin sitio exacto, d y o = ver Consultas Externas
 const DATA={
 D7:[['Pruebas complementarias de Neumología y Aparato Digestivo','Pneumologiako eta Digestio Aparatuko proba osagarriak','','pulmon respirar espirometria endoscopia birika']],
 D6:[['Habitaciones de médicos de guardia','Guardiako medikuen gelak','',''],['Docencia','Irakaskuntza','v','formacion aula']],
@@ -86,17 +86,43 @@ a0:[['Diálisis en S1','Dialisia S1 solairuan dago','i','']],
 m0:[['Salón de actos','Areto nagusia','','charla conferencia'],['Capilla','Kapera','','iglesia misa rezar eliza']],
 f0:[['Cafetería','Kafetegia','','cafe comer restaurante jan']]
 };
-// ---------- Consultas Externas. El plano no lo incluye: solo se colocan en planta los servicios con fuente; u = planta sin confirmar ----------
+// ---------- Consultas Externas. Reparto por plantas del dossier de la inauguración (4-11-2013), contrastado con documentos posteriores ----------
+// Marcas propias: '' = lo confirma un documento posterior, d = según el dossier de 2013, o = solo en la presentación de 2011.
+// Quinto valor: columna de la tabla de 2013 (0 = izquierda, 1 = derecha). Son las dos alas; no consta qué columna es cada ala.
 const DATA_CE={
-'K-1':[['Neurología (consulta)','Neurologia (kontsulta)','','cabeza cerebro memoria migraña garun buru']],
-K0:[['Admisión de Consultas Externas','Kanpo-kontsultetako onarpena','u','mostrador cita recepcion harrera hitzordu consulta especialista'],['Servicio de Atención al Paciente y Usuario (SAPU)','Pazientearen eta Erabiltzailearen Arreta Zerbitzua (PEAZ)','u','reclamacion queja informacion kexa'],
- ['Traumatología (consulta)','Traumatologia (kontsulta)','u','hueso fractura rodilla cadera espalda hezur belaun bizkar'],['Dermatología (consulta)','Dermatologia (kontsulta)','u','piel lunar azal'],['Pediatría (consulta)','Pediatria (kontsulta)','u','niño niña hijo bebe haur ume'],['Urología (consulta)','Urologia (kontsulta)','u','prostata orina vejiga'],['Cirugía General (consulta)','Kirurgia orokorra (kontsulta)','u','operacion'],['Digestivo (consulta)','Digestio-aparatua (kontsulta)','u','estomago barriga intestino urdail'],['Alergología','Alergologia','u','alergia alergias'],['Endocrinología y Nutrición (consulta)','Endokrinologia eta nutrizioa (kontsulta)','u','diabetes tiroides'],['Cirugía Maxilofacial (consulta)','Aurpegi-masailetako kirurgia (kontsulta)','u','boca muela mandibula aho hagin'],['Neumología y Unidad del Sueño (consulta)','Pneumologia eta Loaren Unitatea (kontsulta)','u','pulmon respirar asma birika'],['Psiquiatría (consulta)','Psikiatria (kontsulta)','u','salud mental'],['Cuidados Paliativos (consulta)','Zainketa aringarriak (kontsulta)','u',''],['Anestesia (consulta)','Anestesia (kontsulta)','u','preoperatorio operacion ebakuntza'],['Radiología','Erradiologia','u','rayos placa radiografia ecografia x izpiak']],
-K2:[['Oftalmología (consulta)','Oftalmologia (kontsulta)','','ojos ojo vista begi begiak'],['Pediatría: seguimiento de Oncología','Pediatria: onkologiako jarraipena','','niño cancer haur minbizi']],
-K3:[['Medicina Preventiva: vacunación (consultas 355 y 317-318)','Prebentzio-medikuntza: txertaketa (355 eta 317-318 kontsultak)','','vacuna vacunas txerto']],
-K4:[['Hematología (consulta)','Hematologia (kontsulta)','','sangre anticoagulante sintrom odol']],
-K5:[['Otorrinolaringología (consulta y pruebas)','Otorrinolaringologia (kontsulta eta probak)','','orl oido nariz garganta audiometria belarri sudur eztarri']],
-K6:[['Ginecología: mama, suelo pélvico, endometriosis y ecografía','Ginekologia: bularra, zoru pelbikoa, endometriosia eta ekografia','','mujer embarazo pecho emakume haurdun']],
-K8:[['Laboratorio','Laborategia','','analisis sangre odol']]
+K9:[['Instalaciones','Instalazioak','o','']],
+K8:[['Laboratorio Unificado de Álava','Arabako Laborategi Bateratua','d','analisis sangre odol laboratorio']],
+K7:[['Urología (consulta)','Urologia (kontsulta)','d','prostata orina vejiga',0],['Cirugía Vascular (consulta)','Kirurgia baskularra (kontsulta)','d','venas varices arterias angiologia zain',1],['Nefrología (consulta)','Nefrologia (kontsulta)','d','riñon giltzurrun',1]],
+K6:[['Ginecología y Obstetricia: mama, suelo pélvico, endometriosis y ecografía','Ginekologia eta obstetrizia: bularra, zoru pelbikoa, endometriosia eta ekografia','','mujer embarazo pecho emakume haurdun',0],['Reumatología (consulta)','Erreumatologia (kontsulta)','d','artritis articulaciones artikulazio',1],['Medicina Interna (consulta)','Barne-medikuntza (kontsulta)','d','',1],['Consejo genético','Aholku genetikoa','o','genetica herencia',0]],
+K5:[['Otorrinolaringología (consulta y pruebas)','Otorrinolaringologia (kontsulta eta probak)','','orl oido nariz garganta audiometria belarri sudur eztarri',0],['Dermatología (consulta)','Dermatologia (kontsulta)','d','piel lunar azal fototerapia',1],['Cirugía Maxilofacial (consulta)','Aurpegi-masailetako kirurgia (kontsulta)','d','boca muela mandibula aho hagin',1]],
+K4:[['Hematología (consulta)','Hematologia (kontsulta)','','sangre anticoagulante sintrom odol'],['Cirugía General (consulta)','Kirurgia orokorra (kontsulta)','d','operacion',0],['Cirugía Plástica (consulta)','Kirurgia plastikoa (kontsulta)','d','',0],['Digestivo (consulta)','Digestio-aparatua (kontsulta)','d','estomago barriga intestino urdail',1],['Psiquiatría y Psicología (consulta)','Psikiatria eta psikologia (kontsulta)','d','salud mental buru osasun',1],['Cuidados Paliativos (consulta)','Zainketa aringarriak (kontsulta)','d','',1]],
+K3:[['Medicina Preventiva: vacunación (consultas 355 y 317-318)','Prebentzio-medikuntza: txertaketa (355 eta 317-318 kontsultak)','','vacuna vacunas txerto',0],['Cardiología (consulta)','Kardiologia (kontsulta)','d','corazon bihotz',0],['Rehabilitación (consulta)','Errehabilitazioa (kontsulta)','d','fisioterapia fisio',1],['Neumología y Unidad del Sueño (consulta)','Pneumologia eta Loaren Unitatea (kontsulta)','d','pulmon respirar asma apnea birika',1]],
+K2:[['Oftalmología (consulta)','Oftalmologia (kontsulta)','','ojos ojo vista begi begiak',0],['Endocrinología y Nutrición (consulta)','Endokrinologia eta nutrizioa (kontsulta)','d','diabetes tiroides',1],['Pediatría: seguimiento de Oncología','Pediatria: onkologiako jarraipena','','niño cancer haur minbizi']],
+K1:[['Alergología','Alergologia','d','alergia alergias',0],['Servicio de Atención al Paciente y Usuario (SAPU)','Pazientearen eta Erabiltzailearen Arreta Zerbitzua (PEAZ)','d','reclamacion queja informacion kexa',1],['Anestesia y Unidad del Dolor (consulta)','Anestesia eta Minaren Unitatea (kontsulta)','d','dolor cronico min',1]],
+K0:[['Admisión de Consultas Externas','Kanpo-kontsultetako onarpena','o','mostrador cita recepcion harrera hitzordu'],['Traumatología (consulta)','Traumatologia (kontsulta)','d','hueso fractura rodilla cadera espalda hezur belaun bizkar',0],['Pediatría (consulta)','Pediatria (kontsulta)','d','niño niña hijo bebe haur ume',1]],
+'K-1':[['Neurología (consulta)','Neurologia (kontsulta)','','cabeza cerebro memoria migraña garun buru',1],['Neurofisiología','Neurofisiologia','d','electroencefalograma electromiograma',1],['Radiología','Erradiologia','d','rayos placa radiografia ecografia x izpiak',0],['Preoperatorio y electrocardiograma','Ebakuntza aurrekoa eta elektrokardiograma','d','ecg electro anestesia operacion corazon bihotz',0],['Neurocirugía (consulta)','Neurokirurgia (kontsulta)','o','cabeza columna garun',1]],
+'K-2':[['Almacén y vestuarios','Biltegia eta aldagelak','o','']]
+};
+// ---------- Paradas y accesos. k = clave, t = tipo, n = nombre, l = líneas, o = se puede elegir como origen del recorrido ----------
+const PARADAS={
+tx:[
+ {k:'tram',t:'tram',n:['Txagorritxu','Txagorritxu'],l:['TG2','41'],o:1,src:'trans',x:['Dos andenes en el bulevar de Euskal Herria, pasada la rotonda.','Bi nasa Euskal Herria bulebarrean, biribilgunea igarota.'],f:['Cada línea pasa cada 15 minutos buena parte del día.','Linea bakoitza 15 minuturo pasatzen da egunaren zati handi batean.'],fs:'tramf'},
+ {k:'bei',t:'bei',n:['Txagorritxu','Txagorritxu'],l:['BEI A','BEI B','11','G4'],o:1,src:'trans',x:['Un andén a cada lado del bulevar, al norte del hospital.','Nasa bat bulebarraren alde bakoitzean, ospitalearen iparraldean.'],f:['BEI: cada 7 minutos en laborables (12 en agosto), 15 los sábados y 20 los festivos. Línea 11: cada 30.','BEI: 7 minuturo lanegunetan (12 abuztuan), 15 larunbatetan eta 20 jaiegunetan. 11. linea: 30 minuturo.'],fs:'beif'},
+ {k:'bus',t:'bus',n:['José Atxotegi / Txagorritxu','Jose Atxotegi / Txagorritxu'],l:['7'],o:1,src:'trans',x:['En la acera del hospital, frente a la plaza de la entrada.','Ospitalearen espaloian, sarrerako plazaren aurrean.']},
+ {k:'b22',t:'bus',n:['José Atxotegi, 22','Jose Atxotegi, 22'],l:['7'],src:'trans',x:['En la acera de enfrente, para el otro sentido.','Aurreko espaloian, kontrako noranzkorako.']},
+ {k:'taxi',t:'taxi',n:['Parada 13','13. geltokia'],l:[],o:1,src:'taxi',x:['En la plaza de la entrada principal. Radio Taxi: 945 273 500. Grupo Celedón: 945 272 000.','Sarrera nagusiko plazan. Radio Taxi: 945 273 500. Celedón taldea: 945 272 000.'],fs:'taxit'},
+ {k:'car',t:'car',n:['Aparcamiento','Aparkalekua'],l:[],o:1,src:'osm',x:['Detrás del hospital, junto al área D. No hay plazas ni tarifas publicadas.','Ospitalearen atzean, D eremuaren ondoan. Ez dago plazarik edo tarifarik argitaratuta.']}],
+st:[
+ {k:'tram',t:'tram',n:['Angulema','Angulema'],l:['TG1','TG2','41'],o:1,src:'trans',x:['En la calle Angulema. Se sube por la calle La Paz.','Angulema kalean. Bake kaletik igotzen da.'],f:['Cada línea pasa cada 15 minutos buena parte del día.','Linea bakoitza 15 minuturo pasatzen da egunaren zati handi batean.'],fs:'tramf'},
+ {k:'bus',t:'bus',n:['Olaguibel / Ambulatorio','Olagibel / Anbulatorioa'],l:['5','6'],o:1,src:'tuvi',x:['En la calle Olaguibel, pasada la puerta del hospital. La 6, en sentido Arkaiate.','Olagibel kalean, ospitaleko atea igarota. 6.a, Arkaiaterako noranzkoan.']},
+ {k:'b20',t:'bus',n:['Olaguibel, 20','Olagibel, 20'],l:['5','6','10'],o:1,src:'tuvi',x:['En la calle Olaguibel, antes de cruzar La Paz. La 6, en sentido Arkaiate, y la 10, en sentido Larrein.','Olagibel kalean, Bake kalea zeharkatu aurretik. 6.a, Arkaiaterako noranzkoan, eta 10.a, Larreinerako noranzkoan.']},
+ {k:'san',t:'bus',n:['Av. Santiago / Sanidad','Done Jakue hiribidea / Osasuna'],l:['1','6','9'],o:1,src:'tuvi',x:['En la avenida de Santiago, por detrás del hospital. La 6, en sentido Zabalgana, y la 9, en sentido Goikolarra.','Done Jakue hiribidean, ospitalearen atzean. 6.a, Zabalganarako noranzkoan, eta 9.a, Goikolarrarako noranzkoan.']},
+ {k:'paz',t:'bus',n:['Paz','Bake'],l:['1','6','9','10'],src:'tuvi',x:['En la calle La Paz, al sur de Olaguibel. Hay varios postes seguidos.','Bake kalean, Olagibeletik hegoaldera. Hainbat geltoki-poste daude jarraian.']},
+ {k:'taxi',t:'taxi',n:['Parada de taxis','Taxi-geltokia'],l:[],o:1,src:'guia',x:['En la calle Olaguibel, frente a la puerta principal. Radio Taxi: 945 273 500. Grupo Celedón: 945 272 000.','Olagibel kalean, ate nagusiaren aurrean. Radio Taxi: 945 273 500. Celedón taldea: 945 272 000.'],fs:'taxit'}],
+ce:[
+ {k:'bei',t:'bei',n:['Consultas Externas','Kanpo-kontsultak'],l:['BEI A','BEI B'],o:1,src:'beif',x:['Dos andenes en la calle Pablo Neruda, enfrente de la entrada. La línea 11 también tiene parada «Consultas externas - HUA», pero no consta en qué punto exacto.','Bi nasa Pablo Neruda kalean, sarreraren aurrean. 11. lineak ere badu «Kanpo-kontsultak - HUA» geltokia, baina ez da ageri zein puntu zehatzetan.'],f:['BEI: cada 7 minutos en laborables (12 en agosto), 15 los sábados y 20 los festivos.','BEI: 7 minuturo lanegunetan (12 abuztuan), 15 larunbatetan eta 20 jaiegunetan.'],fs:'beif'},
+ {k:'tram',t:'tram',n:['Txagorritxu','Txagorritxu'],l:['TG2','41'],o:1,src:'trans',x:['Al otro lado del hospital de Txagorritxu. Se llega por la acera del bulevar.','Txagorritxu ospitalearen beste aldean. Bulebarreko espaloitik iristen da.'],f:['Cada línea pasa cada 15 minutos buena parte del día.','Linea bakoitza 15 minuturo pasatzen da egunaren zati handi batean.'],fs:'tramf'},
+ {k:'car',t:'car',n:['Aparcamiento','Aparkalekua'],l:[],o:1,src:'ce13t',x:['El edificio tiene aparcamiento propio, detrás. No hay plazas ni tarifas publicadas.','Eraikinak aparkaleku propioa du, atzean. Ez dago plazarik edo tarifarik argitaratuta.']}]
 };
 Object.assign(DATA,DATA_ST,DATA_CE);
 const FACTS={
@@ -118,17 +144,21 @@ b1:[['Comparte la actividad con Consultas Externas: mira en tu cita a qué edifi
 c0:[['SAPU: lunes a viernes, de 9:00 a 14:30. Teléfono 945 007 660.','PEAZ: astelehenetik ostiralera, 9:00etatik 14:30era. Telefonoa: 945 007 660.','guia']],
 f0:[['De 7:30 a 22:00, frente a la puerta principal.','7:30etik 22:00etara, ate nagusiaren aurrean.','guia']],
 d3:[['El Gobierno Vasco anunció para 2026 la apertura del centro de simulación.','Eusko Jaurlaritzak 2026rako iragarri zuen simulazio-zentroaren irekiera.','gov26']],
-K0:[['Abre de 8:00 a 20:00. Citas: 945 007 500. SAPU: 945 007 517.','8:00etatik 20:00etara. Hitzorduak: 945 007 500. PEAZ: 945 007 517.','trans'],['Las especialidades de esta lista son las que se anunciaron al abrir el edificio, en 2013. Traumatología y Anestesia siguen aquí en 2024.','Zerrenda honetako espezialitateak eraikina ireki zenean iragarritakoak dira, 2013an. Traumatologia eta Anestesia hemen zeuden 2024an.','ce13']],
-'K-1':[['La planta sale del itinerario formativo de Neurología de la OSI Araba.','Solairua ESI Arabako Neurologiako prestakuntza-ibilbidetik atera da.','cneu']],
+K0:[['Abre de 8:00 a 20:00. Citas: 945 007 500.','8:00etatik 20:00etara. Hitzorduak: 945 007 500.','trans'],['El proyecto reservó la planta baja y la -1 para los servicios que más usan las personas con movilidad reducida.','Proiektuak beheko solairua eta -1a gorde zituen mugikortasun urriko pertsonek gehien erabiltzen dituzten zerbitzuentzat.','ce11']],
+K1:[['SAPU de Consultas Externas: 945 007 517.','Kanpo-kontsultetako PEAZ: 945 007 517.','trans'],['Alergología tiene una cabina de provocación con gases.','Alergologiak gasekin probokatzeko kabina bat du.','ce13t']],
+'K-1':[['La planta de Neurología la confirma su itinerario formativo de 2025.','Neurologiaren solairua 2025eko prestakuntza-ibilbideak berresten du.','cneu'],['Neurocirugía solo aparece en el reparto previsto en 2011.','Neurokirurgia 2011n aurreikusitako banaketan bakarrik agertzen da.','ce11']],
 K2:[['Oftalmología general, según la noticia de 2016. Las pruebas más complejas se hacen en Santiago.','Oftalmologia orokorra, 2016ko albistearen arabera. Proba konplexuenak Santiagon egiten dira.','oft'],['Oncología pediátrica: la planta sale del itinerario formativo de Pediatría de 2026.','Pediatriako onkologia: solairua 2026ko Pediatriako prestakuntza-ibilbidetik atera da.','cped']],
-K3:[['La planta y las consultas salen de la ficha del servicio, sin fecha.','Solairua eta kontsultak zerbitzuaren fitxatik atera dira, datarik gabe.','cprev']],
-K4:[['La planta sale del itinerario formativo de Hematología de 2024. Parte de las consultas están en el Hospital de Día de Txagorritxu.','Solairua 2024ko Hematologiako prestakuntza-ibilbidetik atera da. Kontsulta batzuk Txagorritxuko Eguneko Ospitalean daude.','chem']],
-K5:[['La planta sale del itinerario formativo de Otorrinolaringología de 2025.','Solairua 2025eko Otorrinolaringologiako prestakuntza-ibilbidetik atera da.','corl']],
-K6:[['La planta sale del itinerario formativo de Obstetricia y Ginecología de 2024. La consulta de esterilidad está en Txagorritxu.','Solairua 2024ko Obstetrizia eta Ginekologiako prestakuntza-ibilbidetik atera da. Antzutasun-kontsulta Txagorritxun dago.','cgin']],
-K8:[['Procesa las muestras; no hemos podido confirmar dónde se hacen las extracciones.','Laginak prozesatzen ditu; ezin izan dugu baieztatu non egiten diren odol-ateratzeak.','ce13']],
+K3:[['Las consultas de Medicina Preventiva salen de la ficha del servicio, sin fecha.','Prebentzio-medikuntzako kontsultak zerbitzuaren fitxatik atera dira, datarik gabe.','cprev']],
+K4:[['Hematología estaba en la planta 1 en 2013. Su itinerario formativo de 2024 la sitúa en la 4. Parte de las consultas están en el Hospital de Día de Txagorritxu.','Hematologia 1. solairuan zegoen 2013an. 2024ko prestakuntza-ibilbideak 4.ean kokatzen du. Kontsulta batzuk Txagorritxuko Eguneko Ospitalean daude.','chem']],
+K5:[['La planta de Otorrinolaringología la confirma su itinerario formativo de 2025.','Otorrinolaringologiaren solairua 2025eko prestakuntza-ibilbideak berresten du.','corl'],['Dermatología tiene aquí la fototerapia.','Dermatologiak hemen du fototerapia.','ce13t']],
+K6:[['La planta de Ginecología la confirma su itinerario formativo de 2024. La consulta de esterilidad está en Txagorritxu.','Ginekologiaren solairua 2024ko prestakuntza-ibilbideak berresten du. Antzutasun-kontsulta Txagorritxun dago.','cgin']],
+K8:[['Procesa las muestras de Álava, más de 1.500 análisis al día. No hemos podido confirmar dónde se hacen las extracciones.','Arabako laginak prozesatzen ditu, 1.500 analisi baino gehiago egunean. Ezin izan dugu baieztatu non egiten diren odol-ateratzeak.','ce13t']],
 A0:[['Los dos hospitales de día comparten entrada y admisión.','Eguneko bi ospitaleek sarrera eta onarpena partekatzen dituzte.','dia']]
 };
 const SRC={
+ce13t:['Dossier de la inauguración de Consultas Externas, 4-11-2013 (documento aportado)',''],
+ce11:['Presentación de Consultas Externas, 23-9-2011 (documento aportado)',''],
+pe09:['Planos del estado de Txagorritxu, noviembre de 2009, del plan especial (documento aportado)',''],
 plano:['Plano «Servicios por planta», borrador del 31-12-2026 (documento aportado)',''],
 osm:['OpenStreetMap: calles, paradas, entradas y huella del edificio','https://www.openstreetmap.org/#map=18/42.85520/-2.69020'],
 hospi:['Hospitecnia: el edificio E y sus conexiones, planta por planta','https://hospitecnia.com/proyectos/nuevo-edificio-de-servicios-centrales-y-quirurgicos-sede-txagorritxu-del-hua/'],
@@ -137,6 +167,12 @@ urg:['Gasteiz Hoy: la entrada de Urgencias (2022)','https://www.gasteizhoy.com/t
 dia:['Gasteiz Hoy: el Hospital de Día y su entrada (2016)','https://www.gasteizhoy.com/txagorritxu-hospital-dia-oncohematologico/'],
 eitb:['EITB: el bloque obstétrico (2022)','https://www.eitb.eus/es/radio/radio-vitoria/programas/radio-vitoria-gaur-magazine/detalle/8726081/txagorritxu-estrena-espacios-mas-humanizados-para-dar-a-luz/'],
 trans:['Guía Hospitales: tranvía y autobús, con los horarios de Euskotren y Tuvisa','https://guiahospitales.com/hospital-araba/'],
+tramf:['Mapa-metro: frecuencias del tranvía de Vitoria-Gasteiz','https://mapa-metro.com/es/espana/vitoria-gasteiz/tranvia-vitoria-gasteiz-mapa.htm'],
+beif:['Ayuntamiento de Vitoria-Gasteiz: horarios y paradas del BEI','https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=55e17aaa_1249efd7e0c__7fdb'],
+l11:['GasteizBerri: horarios y paradas de la línea 11 (2026)','https://gasteizberri.com/2026/07/linea-11-tuvisa-vitoria-horarios-paradas-recorrido/'],
+tuvi:['Ayuntamiento de Vitoria-Gasteiz: líneas por parada (aviso del 16-12-2026)','https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=es&uid=u1ede53b7_1a27d4023e3__5541'],
+taxi:['BOTHA: relación de paradas de taxi (2026)','https://www.araba.eus/botha/Boletines/2026/083/2026_083_02165_C.pdf'],
+taxit:['Ayuntamiento de Vitoria-Gasteiz: teléfonos de taxi','https://www.vitoria-gasteiz.org/docs/wb021/contenidosEstaticos/adjuntos/es/40/02/104002.pdf'],
 ursan:['Gasteiz Hoy: Urgencias de Santiago reabre al público (2025)','https://www.gasteizhoy.com/urgencias-santiago-reapertura-publico-marzo-misma-plantilla/'],
 hemo:['Gasteiz Hoy: la nueva hemodiálisis de Santiago (2025)','https://www.gasteizhoy.com/santiago-obras-nueva-hemodialisis-hua/'],
 oft:['EITB: el Centro Oftalmológico y Consultas Externas (2016)','https://www.eitb.eus/es/radio/radio-vitoria/detalle/3958656/el-hospital-araba-incorpora-centro-oftalmologico-1000-metros/'],

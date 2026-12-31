@@ -19,9 +19,9 @@ Después, abre http://localhost:8000.
 
 | Archivo | Qué contiene |
 | --- | --- |
-| `public/js/datos.js` | Servicios por edificio y planta, datos añadidos y sus fuentes |
+| `public/js/datos.js` | Servicios por edificio y planta, paradas, datos añadidos y sus fuentes |
 | `public/js/app.js` | Textos, buscador, fichas y pasos del recorrido |
-| `public/js/escena.js` | Geometría de los edificios, calles, cámara y viaje guiado |
+| `public/js/escena.js` | Geometría de los edificios, calles, paradas, vehículos, cámara y viaje guiado |
 | `public/css/estilos.css` | Estilos |
 | `public/vendor/` | three.js 0.160.1 |
 
@@ -46,19 +46,29 @@ Marcas:
 - `c`: puede haber cambiado de sitio.
 - `v`: está en el vestíbulo.
 - `n`: sin sitio exacto.
-- `u`: planta sin confirmar.
+- `d`: planta según el panel de Consultas Externas de 2013.
+- `o`: solo en el reparto previsto en 2011.
 - `i`: aviso que no sale en el buscador.
+
+En Consultas Externas hay un quinto valor opcional, `0` o `1`: la columna del panel de 2013, es decir, el ala. No consta qué columna es cada ala.
+
+## Cambiar una parada
+
+`PARADAS`, en `datos.js`, guarda el nombre, las líneas, la frecuencia y la fuente de cada parada. Su posición en el mapa y el camino a pie están en `stops` y `walk`, dentro de `escena.js`.
 
 ## De dónde salen los datos
 
 - **Txagorritxu y Santiago:** plano «Servicios por planta», borrador del 31-12-2026.
-- **Consultas Externas:** no está en el plano. Solo se colocan en planta los servicios que cita una fuente; el resto lleva la marca `u`.
+- **Consultas Externas:** panel del dossier de la inauguración (4-11-2013). Si hay un documento posterior, manda ese: Hematología va en la planta 4. La forma del edificio y el interior salen de la presentación del 23-9-2011.
+- **Interior de Txagorritxu:** esquema a partir de los planos de noviembre de 2009 del plan especial.
 - **Calles, paradas y entradas:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL.
 - **Horarios, teléfonos y accesos:** la lista de fuentes está en `SRC`, dentro de `datos.js`, y en la propia página.
 
 ## Pendiente de confirmar
 
-- Planta de Traumatología, Dermatología, Urología, Digestivo y otras consultas en Consultas Externas.
+- Plantas de Consultas Externas marcadas con `d` u `o`, y qué ala corresponde a cada columna.
+- Sitio exacto de la parada de la línea 11 junto a Consultas Externas.
+- Interior actual de Txagorritxu, posterior a las reformas.
 - Ascensores y pasillos de Santiago.
 - Puerta de entrada actual de Diálisis (Santiago) y de Oncología Radioterápica (Txagorritxu).
 - Accesibilidad de los recorridos para silla de ruedas.
