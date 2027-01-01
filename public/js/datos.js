@@ -150,12 +150,13 @@ K1:[['SAPU de Consultas Externas: 945 007 517.','Kanpo-kontsultetako PEAZ: 945 0
 K2:[['Oftalmología general, según la noticia de 2016. Las pruebas más complejas se hacen en Santiago.','Oftalmologia orokorra, 2016ko albistearen arabera. Proba konplexuenak Santiagon egiten dira.','oft'],['Oncología pediátrica: la planta sale del itinerario formativo de Pediatría de 2026.','Pediatriako onkologia: solairua 2026ko Pediatriako prestakuntza-ibilbidetik atera da.','cped']],
 K3:[['Las consultas de Medicina Preventiva salen de la ficha del servicio, sin fecha.','Prebentzio-medikuntzako kontsultak zerbitzuaren fitxatik atera dira, datarik gabe.','cprev']],
 K4:[['Hematología estaba en la planta 1 en 2013. Su itinerario formativo de 2024 la sitúa en la 4. Parte de las consultas están en el Hospital de Día de Txagorritxu.','Hematologia 1. solairuan zegoen 2013an. 2024ko prestakuntza-ibilbideak 4.ean kokatzen du. Kontsulta batzuk Txagorritxuko Eguneko Ospitalean daude.','chem']],
-K5:[['La planta de Otorrinolaringología la confirma su itinerario formativo de 2025.','Otorrinolaringologiaren solairua 2025eko prestakuntza-ibilbideak berresten du.','corl'],['Dermatología tiene aquí la fototerapia.','Dermatologiak hemen du fototerapia.','ce13t']],
+K5:[['La planta de Otorrinolaringología la confirma su itinerario formativo de 2025.','Otorrinolaringologiaren solairua 2025eko prestakuntza-ibilbideak berresten du.','corl'],['El dossier de 2013 situaba aquí la fototerapia de Dermatología; consulta la ubicación actual.','2013ko dosierrak hemen kokatzen zuen Dermatologiako fototerapia; egiaztatu egungo kokapena.','ce13t']],
 K6:[['La planta de Ginecología la confirma su itinerario formativo de 2024. La consulta de esterilidad está en Txagorritxu.','Ginekologiaren solairua 2024ko prestakuntza-ibilbideak berresten du. Antzutasun-kontsulta Txagorritxun dago.','cgin']],
 K8:[['Procesa las muestras de Álava, más de 1.500 análisis al día. No hemos podido confirmar dónde se hacen las extracciones.','Arabako laginak prozesatzen ditu, 1.500 analisi baino gehiago egunean. Ezin izan dugu baieztatu non egiten diren odol-ateratzeak.','ce13t']],
 A0:[['Los dos hospitales de día comparten entrada y admisión.','Eguneko bi ospitaleek sarrera eta onarpena partekatzen dituzte.','dia']]
 };
 const SRC={
+cecontact:['Osakidetza: HUA Consultas Externas / AUO Kanpo-Kontsultak','https://www.osakidetza.euskadi.eus/hospital-universitario-de-araba-consultas-externas/webosk00-arabacon/es/'],
 ce13t:['Dossier de la inauguración de Consultas Externas, 4-11-2013 (documento aportado)',''],
 ce11:['Presentación de Consultas Externas, 23-9-2011 (documento aportado)',''],
 pe09:['Planos del estado de Txagorritxu, noviembre de 2009, del plan especial (documento aportado)',''],
